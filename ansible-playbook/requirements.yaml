@@ -7,7 +7,7 @@ collections:
   - name: ansible.windows
     version: "3.9.2"
   - name: community.general
-    version: "14.0.1"
+    version: "14.1.0"
   - name: community.sops
     version: "2.5.1"
   - name: community.windows

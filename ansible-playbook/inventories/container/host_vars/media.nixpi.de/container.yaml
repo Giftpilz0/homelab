@@ -3,7 +3,7 @@
 ### giftpilz0.container.navidrome
 
 # renovate: datasource=docker depName=deluan/navidrome
-navidrome_version: "0.64.2"
+navidrome_version: "0.65.0"
 
 navidrome_webui_enabled: true
 # renovate: datasource=docker depName=ghcr.io/giftpilz0/musiclibrary
