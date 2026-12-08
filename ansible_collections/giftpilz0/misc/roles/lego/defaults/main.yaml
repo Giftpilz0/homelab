@@ -26,7 +26,7 @@ lego_acme_dns_resolvers: []
 # hooks.changed: [{command}] on Linux, [{script}] on Windows
 lego_certificates: []
 lego_certificate_defaults:
-  key_type: EC256
+  key_type: EC384
   account_id: "{{ lego_acme_email }}"
   extra_args: []
   renewal:

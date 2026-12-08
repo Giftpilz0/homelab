@@ -25,6 +25,7 @@ traefik_bind_ip: "{{ ansible_facts['default_ipv4']['address'] }}"
 traefik_acme_enabled: true
 traefik_acme_email: ""
 traefik_acme_ca_server: "https://acme-v02.api.letsencrypt.org/directory"
+traefik_acme_key_type: EC384
 traefik_acme_challenge_type: http # dns, http or tls
 traefik_acme_dns_provider: "cloudflare"
 traefik_acme_dns_resolvers: []

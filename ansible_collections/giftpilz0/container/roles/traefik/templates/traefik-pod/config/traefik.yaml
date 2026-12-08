@@ -64,6 +64,7 @@ certificatesResolvers:
       email: "{{ traefik_acme_email }}"
       storage: "/acme/acme.json"
       caServer: "{{ traefik_acme_ca_server }}"
+      keyType: "{{ traefik_acme_key_type }}"
 {% if traefik_acme_eab_enabled %}
       eab:
         kid: "{{ traefik_acme_eab_kid }}"

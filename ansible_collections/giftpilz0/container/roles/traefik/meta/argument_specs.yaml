@@ -64,6 +64,17 @@ argument_specs:
         required: false
         description: ACME CA server URL.
 
+      traefik_acme_key_type:
+        type: str
+        required: false
+        choices:
+          - EC256
+          - EC384
+          - RSA2048
+          - RSA4096
+          - RSA8192
+        description: Private-key type of the ACME certificates.
+
       traefik_acme_challenge_type:
         type: str
         required: false
