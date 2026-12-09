@@ -73,6 +73,10 @@ http:
 {% elif service.tls_enabled %}
       tls: {}
 {% endif %}
+{% if not service.access_log %}
+      observability:
+        accessLogs: false
+{% endif %}
 
 {% endfor %}
 
