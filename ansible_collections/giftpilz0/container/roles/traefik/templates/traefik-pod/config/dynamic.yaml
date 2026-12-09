@@ -16,6 +16,10 @@ http:
           X-Forwarded-Proto: "https"
         customResponseHeaders:
           X-Robots-Tag: "noindex,nofollow,nosnippet"
+          # Empty removes the backend's header, which often names its version
+          Server: ""
+          X-Powered-By: ""
+        contentTypeNosniff: true
 
 {% for name, config in traefik_middlewares_redirect.items() %}
     {{ name }}:
