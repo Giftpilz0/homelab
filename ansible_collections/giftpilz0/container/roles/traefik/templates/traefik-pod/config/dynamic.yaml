@@ -157,10 +157,22 @@ tcp:
 {% for service in _traefik_tcp_services %}
     {{ service.name }}-tcp-service:
       loadBalancer:
+{% if service.proxy_protocol %}
+        serversTransport: {{ service.name }}-tcp-transport
+{% endif %}
         servers:
 {% for server in service.servers %}
           - address: "{{ server.address }}"
 {% endfor %}
 
 {% endfor %}
+{% if _traefik_tcp_services | selectattr('proxy_protocol') | list %}
+  # TCP servers transports
+  serversTransports:
+{% for service in _traefik_tcp_services | selectattr('proxy_protocol') %}
+    {{ service.name }}-tcp-transport:
+      proxyProtocol:
+        version: 2
+{% endfor %}
+{% endif %}
 {% endif %}

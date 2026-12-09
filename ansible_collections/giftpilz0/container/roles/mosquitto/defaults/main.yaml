@@ -23,6 +23,11 @@ mosquitto_port_map:
   - "9001:9001"
 
 ## Service
+# Extra listener that takes the client address from Traefik (traefik_tcp_services proxy_protocol);
+# 1883 stays plain for local clients and the health check
+mosquitto_proxy_protocol_enabled: false
+mosquitto_proxy_protocol_port: 1884
+
 # {user: password}; hashes are kept, set rehash once after a password change
 mosquitto_users: {}
 mosquitto_rehash_passwords: false

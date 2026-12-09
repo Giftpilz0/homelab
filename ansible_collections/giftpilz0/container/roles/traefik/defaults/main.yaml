@@ -122,11 +122,13 @@ traefik_http_service_defaults:
 #         - address: "postgresql-pod:5432"
 #       tls_enabled: true
 #       acme_enabled: true
+#       proxy_protocol: true # client address to the backend (PROXY v2), which must expect it
 traefik_tcp_services: []
 traefik_tcp_service_defaults:
   tls_enabled: false
   acme_enabled: false
   tls_passthrough: false
+  proxy_protocol: false
 
 # Environment, e.g. DNS provider credentials
 traefik_environment_vars: {}

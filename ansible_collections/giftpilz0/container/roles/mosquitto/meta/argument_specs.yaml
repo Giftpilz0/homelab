@@ -59,6 +59,16 @@ argument_specs:
         required: false
         description: Host:container port mappings.
 
+      mosquitto_proxy_protocol_enabled:
+        type: bool
+        required: false
+        description: Add a listener that takes the client address from the PROXY protocol (v2).
+
+      mosquitto_proxy_protocol_port:
+        type: int
+        required: false
+        description: Port of the PROXY protocol listener; not published, only for Traefik.
+
       mosquitto_users:
         type: dict
         required: false
