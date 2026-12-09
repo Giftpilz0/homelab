@@ -19,6 +19,9 @@ traefik_networks: []
 
 # Host ports (primary interface, keeps 127.0.0.1 free for the service pods)
 traefik_bind_ip: "{{ ansible_facts['default_ipv4']['address'] }}"
+# systemd sockets instead of published ports: Traefik then sees the client IPs,
+# which rootless port forwarding hides
+traefik_socket_activation: false
 
 ## Service
 # ACME
@@ -48,6 +51,8 @@ traefik_log_level: "WARN"
 traefik_log_format: "json"
 traefik_access_log_format: "json"
 traefik_access_log_buffer_size: 10
+# Request headers kept in the access log, e.g. [User-Agent]
+traefik_access_log_headers: []
 
 # Health check
 traefik_ping_internal_port: 8081

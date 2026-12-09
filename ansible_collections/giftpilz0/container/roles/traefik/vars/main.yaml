@@ -2,3 +2,15 @@
 # Service entries merged with their per-entry defaults.
 _traefik_http_services: "{{ [traefik_http_service_defaults] | product(traefik_http_services) | map('combine') | list }}"
 _traefik_tcp_services: "{{ [traefik_tcp_service_defaults] | product(traefik_tcp_services) | map('combine') | list }}"
+
+# Socket per entrypoint (FileDescriptorName = entrypoint name) for traefik_socket_activation
+_traefik_sockets: >-
+  {{ ([{'name': 'web', 'port': 80, 'udp': false}, {'name': 'websecure', 'port': 443, 'udp': traefik_http3_enabled}]
+      if traefik_http_services | length > 0 else [])
+     + [{'udp': false}] | product(traefik_tcp_entrypoints) | map('combine') | list }}
+_traefik_socket_units: >-
+  {{ _traefik_sockets | map(attribute='name') | map('regex_replace', '^', 'traefik-')
+     | map('regex_replace', '$', '.socket') | list }}
+_traefik_socket_stale: >-
+  {{ _traefik_socket_found.files | map(attribute='path') | map('basename')
+     | difference(_traefik_socket_units if traefik_socket_activation else []) | list }}

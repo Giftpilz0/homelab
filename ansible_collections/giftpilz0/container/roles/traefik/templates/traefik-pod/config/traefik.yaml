@@ -105,6 +105,14 @@ log:
 accessLog:
   format: {{ traefik_access_log_format }}
   bufferingSize: {{ traefik_access_log_buffer_size }}
+{% if traefik_access_log_headers | length > 0 %}
+  fields:
+    headers:
+      names:
+{% for header in traefik_access_log_headers %}
+        {{ header }}: keep
+{% endfor %}
+{% endif %}
 
 ping:
   entryPoint: ping

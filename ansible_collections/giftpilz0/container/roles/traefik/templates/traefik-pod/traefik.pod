@@ -9,6 +9,7 @@ Network={{ traefik_network_name }}
 Network={{ net }}.network
 {% endfor %}
 
+{% if not traefik_socket_activation %}
 {% if traefik_http_services | length > 0 %}
 PublishPort={{ traefik_bind_ip }}:80:{{ traefik_http_internal_port }}
 PublishPort={{ traefik_bind_ip }}:443:{{ traefik_https_internal_port }}
@@ -19,6 +20,7 @@ PublishPort={{ traefik_bind_ip }}:443:{{ traefik_https_internal_port }}/udp
 {% for entrypoint in traefik_tcp_entrypoints %}
 PublishPort={{ traefik_bind_ip }}:{{ entrypoint.port }}:{{ entrypoint.get('internal_port', entrypoint.port) }}
 {% endfor %}
+{% endif %}
 
 [Service]
 Restart=always

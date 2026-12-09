@@ -1,5 +1,9 @@
 [Unit]
 Description=Traefik Container
+{% if traefik_socket_activation and _traefik_socket_units %}
+Requires={{ _traefik_socket_units | join(' ') }}
+After={{ _traefik_socket_units | join(' ') }}
+{% endif %}
 
 [Container]
 ContainerName=traefik
@@ -32,3 +36,6 @@ HealthOnFailure=kill
 
 [Service]
 Restart=always
+{% if traefik_socket_activation and _traefik_socket_units %}
+Sockets={{ _traefik_socket_units | join(' ') }}
+{% endif %}

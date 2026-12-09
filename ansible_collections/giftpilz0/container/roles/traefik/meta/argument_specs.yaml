@@ -49,6 +49,11 @@ argument_specs:
         required: false
         description: Host IP to bind exposed ports to.
 
+      traefik_socket_activation:
+        type: bool
+        required: false
+        description: Hand the host ports to Traefik as systemd sockets, so it sees the client IPs.
+
       traefik_acme_enabled:
         type: bool
         required: false
@@ -156,6 +161,12 @@ argument_specs:
         type: int
         required: false
         description: Access log channel buffer size.
+
+      traefik_access_log_headers:
+        type: list
+        elements: str
+        required: false
+        description: Request headers kept in the access log.
 
       traefik_ping_internal_port:
         type: int

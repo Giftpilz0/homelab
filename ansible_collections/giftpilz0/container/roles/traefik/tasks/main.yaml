@@ -1,4 +1,72 @@
 ---
+# Inline: templates/ is deployed to the quadlet directory. The sockets are only written here;
+# the pod restart below pulls them in (Requires= in traefik.container) once the old pod freed the ports.
+- name: "Traefik: Deploy sockets"
+  become: true
+  become_user: "{{ podman_user }}"
+  ansible.builtin.copy:
+    dest: "/home/{{ podman_user }}/.config/systemd/user/traefik-{{ item.name }}.socket"
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=Traefik {{ item.name }} socket
+
+      [Socket]
+      ListenStream={{ traefik_bind_ip }}:{{ item.port }}
+      {% if item.udp %}
+      ListenDatagram={{ traefik_bind_ip }}:{{ item.port }}
+      {% endif %}
+      FileDescriptorName={{ item.name }}
+      # The address may come up after the user manager at boot
+      FreeBind=true
+      Service=traefik.service
+
+      [Install]
+      WantedBy=sockets.target
+  loop: "{{ _traefik_sockets if traefik_socket_activation else [] }}"
+  loop_control:
+    label: "{{ item.name }}"
+  register: _traefik_socket_files
+
+# Changed sockets rebind when the pod restart pulls them in again
+- name: "Traefik: Stop changed sockets"
+  become: true
+  become_user: "{{ podman_user }}"
+  ansible.builtin.systemd:
+    name: "traefik-{{ item.item.name }}.socket"
+    state: stopped
+    daemon_reload: true
+    scope: user
+  loop: "{{ _traefik_socket_files.results | select('changed') | list }}"
+  loop_control:
+    label: "{{ item.item.name }}"
+
+- name: "Traefik: Find sockets"
+  become: true
+  ansible.builtin.find:
+    paths: "/home/{{ podman_user }}/.config/systemd/user"
+    patterns: "traefik-*.socket"
+  register: _traefik_socket_found
+
+- name: "Traefik: Stop stale sockets"
+  become: true
+  become_user: "{{ podman_user }}"
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: false
+    state: stopped
+    scope: user
+  loop: "{{ _traefik_socket_stale }}"
+
+- name: "Traefik: Remove stale sockets"
+  become: true
+  become_user: "{{ podman_user }}"
+  ansible.builtin.file:
+    path: "/home/{{ podman_user }}/.config/systemd/user/{{ item }}"
+    state: absent
+  loop: "{{ _traefik_socket_stale }}"
+  register: _traefik_socket_removed
+
 - name: "Traefik: Deploy pod"
   ansible.builtin.include_role:
     name: giftpilz0.container.quadlet
@@ -6,4 +74,15 @@
     quadlet_role: traefik
     quadlet_extra_files: "{{ traefik_extra_files }}"
     quadlet_extra_dirs: "{{ traefik_extra_dirs }}"
+    quadlet_force_restart: "{{ _traefik_socket_files is changed or _traefik_socket_removed is changed }}"
     quadlet_units: "{{ (['traefik-network.service'] if traefik_network_enabled else []) + ['traefik-pod.service'] }}"
+
+- name: "Traefik: Enable sockets"
+  become: true
+  become_user: "{{ podman_user }}"
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+    scope: user
+  loop: "{{ _traefik_socket_units if traefik_socket_activation else [] }}"
