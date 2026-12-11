@@ -30,7 +30,7 @@
     - /home/{{ podman_user }}/.config/systemd/user
     - /home/{{ podman_user }}/.config/containers/containers.conf.d
 
-- name: "Podman: Configure rootless port forwarder"
+- name: "Podman: Configure rootless networking"
   become: true
   ansible.builtin.template:
     src: containers.conf.d/networking.conf.j2
@@ -38,7 +38,7 @@
     owner: "{{ podman_user }}"
     group: "{{ podman_user }}"
     mode: "0644"
-  when: podman_rootless_port_forwarder | length > 0
+  when: podman_rootless_port_forwarder | length > 0 or _podman_pasta_options | length > 0
 
 - name: "Podman: Configure rootless log driver"
   become: true

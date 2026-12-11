@@ -20,7 +20,8 @@ traefik_networks: []
 # Host ports (primary interface, keeps 127.0.0.1 free for the service pods)
 traefik_bind_ip: "{{ ansible_facts['default_ipv4']['address'] }}"
 # systemd sockets instead of published ports: Traefik then sees the client IPs,
-# which rootless port forwarding hides
+# which rootless port forwarding hides. Containers reach them via the host's IP only with
+# podman_pasta_own_address_enabled
 traefik_socket_activation: false
 
 ## Service

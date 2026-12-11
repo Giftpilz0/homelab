@@ -1,7 +1,7 @@
 ---
 argument_specs:
   main:
-    short_description: Install Podman and configure the rootless port forwarder.
+    short_description: Install Podman and configure rootless networking.
     options:
       podman_user:
         type: str
@@ -47,6 +47,33 @@ argument_specs:
         type: str
         required: false
         description: rootless port forwarder backend (e.g. pasta, slirp4netns).
+
+      podman_pasta_own_address_enabled:
+        type: bool
+        required: false
+        description: >-
+          give pasta its own address instead of the host's, so containers reach sockets on the host's IP.
+
+      podman_pasta_address:
+        type: str
+        required: false
+        description: pasta address for podman_pasta_own_address_enabled.
+
+      podman_pasta_netmask:
+        type: int
+        required: false
+        description: prefix length of podman_pasta_address.
+
+      podman_pasta_gateway:
+        type: str
+        required: false
+        description: gateway for podman_pasta_address.
+
+      podman_pasta_options:
+        type: list
+        elements: str
+        required: false
+        description: further pasta options for rootless networks (containers.conf pasta_options).
 
       podman_log_driver:
         type: str

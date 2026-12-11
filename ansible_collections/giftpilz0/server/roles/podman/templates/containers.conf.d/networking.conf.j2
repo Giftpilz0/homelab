@@ -1,2 +1,7 @@
 [network]
+{% if podman_rootless_port_forwarder | length > 0 %}
 rootless_port_forwarder = "{{ podman_rootless_port_forwarder }}"
+{% endif %}
+{% if _podman_pasta_options | length > 0 %}
+pasta_options = {{ _podman_pasta_options | to_json }}
+{% endif %}

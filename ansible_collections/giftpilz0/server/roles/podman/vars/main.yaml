@@ -1,0 +1,4 @@
+---
+_podman_pasta_options: >-
+  {{ (['-a', podman_pasta_address, '-n', podman_pasta_netmask | string, '-g', podman_pasta_gateway]
+      if podman_pasta_own_address_enabled else []) + podman_pasta_options }}
