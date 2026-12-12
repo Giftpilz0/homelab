@@ -1,7 +1,7 @@
 ---
 
 # renovate: datasource=github-releases depName=k3s-io/k3s versioning=loose
-k3s_version: v1.37.2+k3s1
+k3s_version: v1.37.3+k3s1
 
 k3s_vip_api_endpoint: "{{ hostvars[groups['k3s'][0]]['ansible_host'] | default(groups['k3s'][0]) }}"
 k3s_api_port: 6443
@@ -32,10 +32,10 @@ k3s_firewalld_zone: kubernetes
 k3s_manage_cilium: true
 
 # renovate: datasource=github-releases depName=derailed/k9s extractVersion=^v(?<version>.*)$
-k9s_tag: 0.51.0
+k9s_tag: 0.60.0
 # renovate: datasource=github-releases depName=fluxcd/flux2 extractVersion=^v(?<version>.*)$
-fluxcli_tag: 2.10.1
+fluxcli_tag: 2.10.2
 # renovate: datasource=github-releases depName=helm/helm extractVersion=^v(?<version>.*)$
-helm_tag: 4.3.2
+helm_tag: 4.3.3
 # renovate: datasource=helm depName=cilium registryUrl=https://helm.cilium.io
 cilium_version: 1.20.5
