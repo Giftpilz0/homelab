@@ -5,7 +5,7 @@ podman_user: "{{ ansible_user }}"
 # Image
 mariadb_image: "docker.io/library/mariadb"
 # renovate: datasource=docker depName=mariadb
-mariadb_version: "13.0"
+mariadb_version: "13.1"
 mariadb_autoupdate: true
 mariadb_backup_autoupdate: true
 
