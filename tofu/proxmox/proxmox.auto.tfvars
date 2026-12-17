@@ -66,7 +66,7 @@ vms = {
   "apps" = {
     vm_id       = 4002
     name        = "apps"
-    description = "Misc, Kartei and market-brief Server"
+    description = "Misc and Kartei Server"
     tags        = ["container", "podman", "production"]
 
     cpu             = { cores = 2 }
