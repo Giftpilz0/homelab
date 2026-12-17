@@ -22,6 +22,8 @@ homeassistant_extra_files:
 # renovate: datasource=github-tags depName=eclipse-mosquitto/mosquitto extractVersion=^v(?<version>.+)$
 mosquitto_version: "2.1.4"
 
+mosquitto_proxy_protocol_enabled: true
+
 mosquitto_acl_patterns: []
 mosquitto_acl_users:
   homeassistant:
@@ -67,10 +69,11 @@ traefik_tcp_services:
     entrypoints:
       - mqtt
     servers:
-      - address: "mosquitto-pod:1883"
+      - address: "mosquitto-pod:1884"
     tls_enabled: false
     acme_enabled: false
     tls_passthrough: false
+    proxy_protocol: true
 
   - name: mqtt-tls
     domain: "mqtt.nixpi.de"
@@ -78,7 +81,8 @@ traefik_tcp_services:
     entrypoints:
       - mqtt-tls
     servers:
-      - address: "mosquitto-pod:1883"
+      - address: "mosquitto-pod:1884"
     tls_enabled: true
     acme_enabled: true
     tls_passthrough: false
+    proxy_protocol: true

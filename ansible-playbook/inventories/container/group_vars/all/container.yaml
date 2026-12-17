@@ -3,6 +3,12 @@
 podman_user: "container"
 
 ######################################
+### giftpilz0.server.podman
+
+# Containers reach Traefik's sockets on the host's IP
+podman_pasta_own_address_enabled: true
+
+######################################
 ### giftpilz0.container.traefik
 
 # renovate: datasource=docker depName=traefik
@@ -12,6 +18,9 @@ traefik_acme_challenge_type: dns
 traefik_acme_dns_provider: "cloudflare"
 
 traefik_log_level: "INFO"
+
+# Traefik sees the client IPs
+traefik_socket_activation: true
 
 ######################################
 ### giftpilz0.container.postgresql
