@@ -17,10 +17,10 @@ AutoUpdate=registry
 Environment=DB_HOST=127.0.0.1
 Environment=DB_PORT=3306
 Environment=DB_NAME={{ mariadb_admin_database }}
-Environment=DB_NAMES={{ ([mariadb_admin_database] + (mariadb_databases | map(attribute='name') | list)) | join(' ') }}
+Environment="DB_NAMES={{ ([mariadb_admin_database] + (mariadb_databases | map(attribute='name') | list)) | join(' ') }}"
 Environment=DB_USER={{ mariadb_backup_user }}
 Environment=DB_PASSWORD={{ mariadb_backup_password }}
-Environment=BACKUP_SCHEDULE_TIMES={{ mariadb_backup_schedule_times }}
+Environment="BACKUP_SCHEDULE_TIMES={{ mariadb_backup_schedule_times }}"
 Environment=BACKUP_RETENTION_DAYS={{ mariadb_backup_retention_days }}
 Environment=BACKUP_COMPRESSION_LEVEL={{ mariadb_backup_compression }}
 Environment=BACKUP_DIR=/backups

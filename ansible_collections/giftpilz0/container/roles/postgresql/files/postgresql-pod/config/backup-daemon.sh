@@ -25,7 +25,8 @@ while true; do
     case " $BACKUP_SCHEDULE_TIMES " in
         *" $time "*)
             if [ "$now" != "$last_run" ]; then
-                backup.sh
+                # backup.sh logs its errors; the daemon keeps running for the next slot
+                backup.sh || true
                 last_run="$now"
             fi
             ;;
