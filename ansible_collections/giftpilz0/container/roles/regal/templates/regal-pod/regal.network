@@ -1,0 +1,8 @@
+{% if regal_network_enabled %}
+[Unit]
+Description=Regal Internal Network
+
+[Network]
+NetworkName={{ regal_network_name }}
+Driver={{ regal_network_driver }}
+{% endif %}

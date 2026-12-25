@@ -1,0 +1,49 @@
+---
+## Primary
+podman_user: "{{ ansible_user }}"
+
+# Image
+regal_image: "ghcr.io/giftpilz0/regal"
+# renovate: datasource=docker depName=ghcr.io/giftpilz0/regal
+regal_version: "edge"
+regal_autoupdate: true
+# UID and GID that own the files in the volume
+regal_user: "10001:10001"
+
+# Network (always joined, created only when enabled)
+regal_network_enabled: true
+regal_network_name: "regal-internal"
+regal_network_driver: "bridge"
+
+# Host ports (not needed behind Traefik)
+regal_port_map_enabled: false
+regal_bind_ip: "127.0.0.1"
+regal_port_map:
+  - "8080:8080"
+
+# Music, phone copies, settings and database
+regal_volume_name: "regal-data"
+
+## Service
+# Public URL; the OIDC redirect URI is <base url>/auth/callback
+regal_base_url: ""
+regal_oidc_issuer_url: ""
+regal_oidc_client_id: "regal"
+regal_oidc_client_secret: ""
+# At least 32 characters; encrypts app passwords and service keys
+regal_secret_key: ""
+
+# Environment
+regal_environment_vars:
+  BASE_URL: "{{ regal_base_url }}"
+  REGAL_OIDC_ISSUER: "{{ regal_oidc_issuer_url }}"
+  REGAL_OIDC_CLIENT_ID: "{{ regal_oidc_client_id }}"
+  REGAL_OIDC_CLIENT_SECRET: "{{ regal_oidc_client_secret }}"
+  REGAL_SECRET_KEY: "{{ regal_secret_key }}"
+
+## Advanced
+regal_entrypoint: ""
+
+# Extra inventory files/dirs, format: see quadlet defaults
+regal_extra_files: []
+regal_extra_dirs: []

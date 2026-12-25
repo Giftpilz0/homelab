@@ -1,0 +1,21 @@
+---
+- name: "Regal: Validate parameters"
+  ansible.builtin.assert:
+    that:
+      - regal_base_url | length > 0
+      - regal_oidc_issuer_url | length > 0
+      - regal_oidc_client_secret | length > 0
+      - regal_secret_key | length >= 32
+    fail_msg: >-
+      Needs regal_base_url, regal_oidc_issuer_url, regal_oidc_client_secret
+      and regal_secret_key with at least 32 characters (encrypted host vars).
+    quiet: true
+
+- name: "Regal: Deploy pod"
+  ansible.builtin.include_role:
+    name: giftpilz0.container.quadlet
+  vars:
+    quadlet_role: regal
+    quadlet_extra_files: "{{ regal_extra_files }}"
+    quadlet_extra_dirs: "{{ regal_extra_dirs }}"
+    quadlet_units: "{{ (['regal-network.service'] if regal_network_enabled else []) + ['regal-pod.service'] }}"

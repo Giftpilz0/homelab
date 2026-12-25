@@ -3,5 +3,5 @@
 ### giftpilz0.misc.restic
 
 backup_stop_units:
-  - navidrome-pod.service
+  - regal-pod.service
   - suwayomi-pod.service

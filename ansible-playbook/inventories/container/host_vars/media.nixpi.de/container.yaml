@@ -1,22 +1,18 @@
 ---
 ######################################
-### giftpilz0.container.navidrome
+### giftpilz0.container.regal
 
-# renovate: datasource=docker depName=deluan/navidrome
-navidrome_version: "0.65.0"
+# renovate: datasource=docker depName=ghcr.io/giftpilz0/regal
+regal_version: "edge"
 
-navidrome_webui_enabled: true
-# renovate: datasource=docker depName=ghcr.io/giftpilz0/musiclibrary
-navidrome_webui_version: "edge"
-navidrome_webui_environment_vars:
-  MUSIC_LIBRARY_ROOT: "/music"
-  MUSIC_LIBRARY_NAVIDROME_LIBRARY_PATH: "/music/transcoded"
-  BASE_URL: "https://music.nixpi.de"
-  # Enables "Scan" (AcoustID fingerprints)
-  MUSIC_LIBRARY_ACOUSTID_API_KEY: "{{ navidrome_webui_acoustid_api_key }}"
-  MUSIC_LIBRARY_NAVIDROME_USERNAME: navidrome
-  MUSIC_LIBRARY_NAVIDROME_PASSWORD: "{{ navidrome_admin_password }}"
-  MUSIC_LIBRARY_NAVIDROME_URL: "http://127.0.0.1:4533"
+# File owner from the former Navidrome pod
+regal_user: "1001:1001"
+
+regal_base_url: "https://music.nixpi.de"
+regal_oidc_issuer_url: "https://login.nixpi.de/realms/nixpi"
+# Secrets from the former web UI
+regal_oidc_client_secret: "{{ music_webui_oidc_client_secret }}"
+regal_secret_key: "{{ music_webui_oidc_session_secret }}"
 
 ######################################
 ### giftpilz0.container.suwayomi
@@ -30,7 +26,7 @@ suwayomi_flaresolverr_version: "3.1.1"
 ### giftpilz0.container.traefik
 
 traefik_networks:
-  - navidrome
+  - regal
   - suwayomi
 
 traefik_plugins:
@@ -57,43 +53,32 @@ traefik_custom_middlewares:
           - "https://suwayomi.nixpi.de/"
         ValidPostLogoutRedirectUris:
           - "https://suwayomi.nixpi.de/"
-  music-webui-oidc:
-    plugin:
-      traefik-oidc-auth:
-        Secret: "{{ music_webui_oidc_session_secret }}"
-        Provider:
-          Url: "https://login.nixpi.de/realms/nixpi"
-          ClientId: "music-webui"
-          ClientSecret: "{{ music_webui_oidc_client_secret }}"
-          UsePkce: true
-        Scopes:
-          - "openid"
-          - "profile"
-          - "email"
-        ValidPostLoginRedirectUris:
-          - "https://music.nixpi.de/"
-        ValidPostLogoutRedirectUris:
-          - "https://music.nixpi.de/"
 
 traefik_transport_timeouts_enabled: true
 
 traefik_http_services:
+  - name: regal
+    domain: music.nixpi.de
+    # Phone apps still use Navidrome's address
+    rule: "Host(`music.nixpi.de`) || (Host(`navidrome.nixpi.de`) && PathPrefix(`/rest`))"
+    servers:
+      - url: "http://regal-pod:8080"
+    tls_enabled: true
+    acme_enabled: true
+    large_downloads: true
+    health_check:
+      path: "/healthz"
+      interval: "30s"
   - name: navidrome
     domain: navidrome.nixpi.de
-    rule: "Host(`navidrome.nixpi.de`)"
+    rule: "Host(`navidrome.nixpi.de`) && !PathPrefix(`/rest`)"
     servers:
-      - url: "http://navidrome-pod:4533"
+      - url: "http://regal-pod:8080"
     tls_enabled: true
     acme_enabled: true
-  - name: music-webui
-    domain: music.nixpi.de
-    rule: "Host(`music.nixpi.de`)"
-    servers:
-      - url: "http://navidrome-pod:8080"
-    tls_enabled: true
-    acme_enabled: true
-    middlewares:
-      - "music-webui-oidc@file"
+    redirect:
+      from: "^https?://navidrome.nixpi.de/.*"
+      to: "https://music.nixpi.de/"
   - name: suwayomi
     domain: suwayomi.nixpi.de
     rule: "Host(`suwayomi.nixpi.de`)"

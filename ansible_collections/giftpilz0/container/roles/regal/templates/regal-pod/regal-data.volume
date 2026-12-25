@@ -1,0 +1,5 @@
+[Unit]
+Description=Regal Data Volume
+
+[Volume]
+VolumeName={{ regal_volume_name }}

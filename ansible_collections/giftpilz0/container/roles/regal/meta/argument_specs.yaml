@@ -1,0 +1,112 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy Regal (music library and player) as a Podman Quadlet pod.
+    options:
+      podman_user:
+        type: str
+        required: false
+        description: System user for rootless Podman operations.
+
+      regal_image:
+        type: str
+        required: false
+        description: Regal image without tag.
+
+      regal_version:
+        type: str
+        required: false
+        description: Regal image tag.
+
+      regal_autoupdate:
+        type: bool
+        required: false
+        description: Enable Podman registry auto-update for Regal.
+
+      regal_user:
+        type: str
+        required: false
+        description: UID and GID that own the files in the volume.
+
+      regal_network_enabled:
+        type: bool
+        required: false
+        description: Create and manage the Podman network.
+
+      regal_network_name:
+        type: str
+        required: false
+        description: Podman network name.
+
+      regal_network_driver:
+        type: str
+        required: false
+        description: Podman network driver.
+
+      regal_port_map_enabled:
+        type: bool
+        required: false
+        description: Publish the Regal port directly on the host.
+
+      regal_bind_ip:
+        type: str
+        required: false
+        description: Host IP for optional direct port publishing.
+
+      regal_port_map:
+        type: list
+        elements: str
+        required: false
+        description: Host-to-container port mappings.
+
+      regal_volume_name:
+        type: str
+        required: false
+        description: Podman volume with the music, phone copies, settings and database.
+
+      regal_base_url:
+        type: str
+        required: false
+        description: Public URL of Regal, e.g. https://music.example.com.
+
+      regal_oidc_issuer_url:
+        type: str
+        required: false
+        description: OIDC issuer (Keycloak realm URL).
+
+      regal_oidc_client_id:
+        type: str
+        required: false
+        description: OIDC client ID.
+
+      regal_oidc_client_secret:
+        type: str
+        required: false
+        description: OIDC client secret.
+
+      regal_secret_key:
+        type: str
+        required: false
+        description: Key of at least 32 characters that encrypts app passwords and service keys.
+
+      regal_environment_vars:
+        type: dict
+        required: false
+        description: Environment variables passed to Regal.
+
+      regal_entrypoint:
+        type: str
+        required: false
+        description: Optional container entrypoint override.
+
+      regal_extra_files:
+        type: list
+        elements: dict
+        required: false
+        description: Arbitrary file entries with src (controller path) or source (target path), dest, optional mount, mode, and template.
+
+      regal_extra_dirs:
+        type: list
+        elements: dict
+        required: false
+        description: Arbitrary directory entries with src (controller directory) or source (target path), dest, optional mount and mode.

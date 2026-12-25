@@ -32,7 +32,7 @@
 - name: Configure hosts - media
   hosts: media
   roles:
-    - role: giftpilz0.container.navidrome
+    - role: giftpilz0.container.regal
     - role: giftpilz0.container.suwayomi
 
 - name: Configure hosts - vault

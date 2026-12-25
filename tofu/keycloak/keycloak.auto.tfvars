@@ -71,6 +71,18 @@ clients = {
     allowed_users                   = ["moritz"]
   }
 
+  "regal" = {
+    name                            = "Music"
+    description                     = "Regal music library and player"
+    secret_key                      = "music_webui_client_secret"
+    pkce                            = true
+    valid_redirect_uris             = ["https://music.nixpi.de/auth/callback"]
+    valid_post_logout_redirect_uris = ["https://music.nixpi.de/"]
+    web_origins                     = ["https://music.nixpi.de"]
+    default_scopes                  = ["basic", "profile", "email", "roles"]
+    browser_1fa                     = true
+  }
+
   "gatus" = {
     name                            = "Gatus"
     description                     = "Gatus status page"

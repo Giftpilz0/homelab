@@ -29,10 +29,6 @@ gatus_traefik_exclude:
 
 # traefik-oidc-auth answers non-browser requests with 401
 gatus_traefik_overrides:
-  music-webui:
-    conditions:
-      - "[STATUS] == 401"
-      - "[CERTIFICATE_EXPIRATION] > 336h"
   suwayomi:
     conditions:
       - "[STATUS] == 401"

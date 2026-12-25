@@ -1,0 +1,36 @@
+[Unit]
+Description=Regal Container
+
+[Container]
+ContainerName=regal
+Image={{ regal_image }}:{{ regal_version }}
+Pod=regal.pod
+User={{ regal_user }}
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+
+{% if regal_autoupdate %}
+AutoUpdate=registry
+{% endif %}
+{% if regal_entrypoint %}
+Entrypoint={{ regal_entrypoint }}
+{% endif %}
+
+{% for env_name, env_value in regal_environment_vars.items() %}
+Environment={{ env_name }}={{ env_value }}
+{% endfor %}
+
+# regal.yaml, original/, transcoded/ and app/
+Volume=regal-data.volume:/music
+
+{% for volume in quadlet_extra_volumes %}
+Volume={{ volume }}
+{% endfor %}
+HealthCmd=/usr/local/bin/regal healthcheck
+HealthInterval=30s
+HealthStartPeriod=10s
+HealthOnFailure=kill
+
+[Service]
+Restart=always

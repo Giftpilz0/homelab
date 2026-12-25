@@ -30,12 +30,9 @@ dashboard_extra_dirs:
 dashboard_groups:
   - name: Media
     links:
-      - name: Navidrome
-        url: https://navidrome.nixpi.de
-        icon: icons/navidrome.svg
       - name: Music
         url: https://music.nixpi.de
-        icon: icons/navidrome.svg
+        icon: icons/regal.svg
       - name: Suwayomi
         url: https://suwayomi.nixpi.de
         icon: icons/suwayomi.svg
