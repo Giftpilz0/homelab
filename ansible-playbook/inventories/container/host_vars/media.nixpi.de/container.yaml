@@ -18,7 +18,7 @@ regal_secret_key: "{{ music_webui_oidc_session_secret }}"
 ### giftpilz0.container.suwayomi
 
 # renovate: datasource=docker depName=ghcr.io/suwayomi/suwayomi-server
-suwayomi_version: "v2.4.2512"
+suwayomi_version: "v2.4.2539"
 # renovate: datasource=docker depName=ghcr.io/thephaseless/byparr
 suwayomi_flaresolverr_version: "3.1.1"
 
