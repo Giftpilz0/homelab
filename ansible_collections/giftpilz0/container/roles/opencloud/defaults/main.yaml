@@ -108,7 +108,7 @@ opencloud_custom_clients: []
 opencloud_collabora_enabled: false
 opencloud_collabora_image: "docker.io/collabora/code"
 # renovate: datasource=docker depName=collabora/code
-opencloud_collabora_version: "26.04.6.2.1"
+opencloud_collabora_version: "26.04.7.1.1"
 opencloud_collabora_proof_key_image: "docker.io/alpine/openssl"
 # renovate: datasource=docker depName=alpine/openssl
 opencloud_collabora_proof_key_version: "3.5.10"
@@ -135,7 +135,7 @@ opencloud_radicale_version: "v3.9.3"
 opencloud_imagor_enabled: false
 opencloud_imagor_image: "docker.io/shumc/imagor"
 # renovate: datasource=docker depName=shumc/imagor
-opencloud_imagor_version: "1.10.8"
+opencloud_imagor_version: "1.11.0"
 opencloud_imagor_port: 8000
 opencloud_imagor_concurrency: 4
 opencloud_imagor_memory: "2g"
