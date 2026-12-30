@@ -1,6 +1,6 @@
-url --url="https://repo.almalinux.org/almalinux/10.2/BaseOS/x86_64/os/"
-repo --name="AppStream" --baseurl="https://repo.almalinux.org/almalinux/10.2/AppStream/x86_64/os/"
-repo --name="Extras" --baseurl="https://repo.almalinux.org/almalinux/10.2/extras/x86_64/os/"
+url --url="https://repo.almalinux.org/almalinux/10.3/BaseOS/x86_64/os/"
+repo --name="AppStream" --baseurl="https://repo.almalinux.org/almalinux/10.3/AppStream/x86_64/os/"
+repo --name="Extras" --baseurl="https://repo.almalinux.org/almalinux/10.3/extras/x86_64/os/"
 
 text
 eula --agreed
