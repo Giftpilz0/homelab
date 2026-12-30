@@ -1,0 +1,3 @@
+---
+# zram-generator expression, ram is the total memory in MiB
+zram_size: "ram / 2"

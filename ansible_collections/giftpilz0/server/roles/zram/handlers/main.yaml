@@ -1,0 +1,8 @@
+---
+- name: "Zram: Recreate swap device"
+  become: true
+  ansible.builtin.systemd:
+    name: systemd-zram-setup@zram0.service
+    state: restarted
+    daemon_reload: true
+  when: not ansible_check_mode

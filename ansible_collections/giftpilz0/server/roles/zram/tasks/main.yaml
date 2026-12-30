@@ -1,0 +1,36 @@
+---
+######################################
+### packages
+
+- name: "Zram: Install zram-generator"
+  become: true
+  ansible.builtin.package:
+    name: zram-generator
+    state: present
+
+######################################
+### config
+
+- name: "Zram: Configure swap device"
+  become: true
+  ansible.builtin.template:
+    src: zram-generator.conf.j2
+    dest: /etc/systemd/zram-generator.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: "Zram: Recreate swap device"
+
+- name: "Zram: Apply configuration"
+  ansible.builtin.meta: flush_handlers
+
+######################################
+### services
+
+# The units only exist once the generator ran, so not in check mode
+- name: "Zram: Enable swap"
+  become: true
+  ansible.builtin.systemd:
+    name: dev-zram0.swap
+    state: started
+  when: not ansible_check_mode

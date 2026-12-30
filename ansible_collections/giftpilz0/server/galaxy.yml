@@ -15,6 +15,7 @@ tags:
   - linux
   - keepalived
   - podman
+  - zram
 
 dependencies:
   ansible.posix: ">=1.0.0"
